@@ -1,6 +1,6 @@
 CC = gcc
 
-SRC = $(wildcard src/*.c)
+SRC = $(shell find src -name "*.c")
 
 TARGET = game
 
