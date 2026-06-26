@@ -13,7 +13,7 @@ static Game game;
 /* This function runs once at startup. */
 SDL_AppResult SDL_AppInit(void **appstate, int argc, char *argv[])
 {
-    SDL_SetAppMetadata("Doge Game", "1.0", "com.Dodge-Game");
+    SDL_SetAppMetadata("Dodge Game", "1.0", "com.Dodge-Game");
 
     if (!SDL_Init(SDL_INIT_VIDEO)) {
         SDL_Log("Couldn't initialize SDL: %s", SDL_GetError());
