@@ -5,11 +5,14 @@
 #include "config.h"
 #include "scenes/game.h"
 #include <stdio.h>
+#include <string.h>
 
 /* We will use this renderer to draw into this window every frame. */
 static SDL_Window *window = NULL;
 static SDL_Renderer *renderer = NULL;
 static Game game;
+char title[50]; 
+Uint64 last_tick_time;
 
 /* This function runs once at startup. */
 SDL_AppResult SDL_AppInit(void **appstate, int argc, char *argv[])
@@ -27,6 +30,7 @@ SDL_AppResult SDL_AppInit(void **appstate, int argc, char *argv[])
     }
     SDL_SetRenderLogicalPresentation(renderer, 640, 480, SDL_LOGICAL_PRESENTATION_LETTERBOX);
     game_init(&game);
+	last_tick_time = SDL_GetTicks();
 
     return SDL_APP_CONTINUE;  /* carry on with the program! */
 }
@@ -43,10 +47,24 @@ SDL_AppResult SDL_AppEvent(void *appstate, SDL_Event *event)
 /* This function runs once per frame, and is the heart of the program. */
 SDL_AppResult SDL_AppIterate(void *appstate)
 {
-    render(renderer, &game);
+	Uint64 new_time = SDL_GetTicks();
+
+	render(renderer, &game);
+
+	Uint64 frame_time = SDL_GetTicks() - new_time;
 	counter_fps(&game);
 
-	printf("FPS: %d\n", game.performance.fps);
+	sprintf(title, "Dodge game | FPS: %d", game.performance.fps); 
+
+	SDL_SetWindowTitle(window, title);
+
+	float dt = (float)new_time - (float)last_tick_time;
+	last_tick_time = new_time;
+
+	// time to sleep
+	if (frame_time < FPS_LIMIT) {
+		SDL_Delay((Uint32)(FPS_LIMIT - frame_time));
+	}
 
     return SDL_APP_CONTINUE;  /* carry on with the program! */
 }
