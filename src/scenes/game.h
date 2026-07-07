@@ -3,6 +3,7 @@
 
 #include "SDL3/SDL_rect.h"
 #include "SDL3/SDL_stdinc.h"
+#include "shapes.h"
 
 typedef struct {
 	Uint16 fps;
@@ -12,6 +13,7 @@ typedef struct {
 typedef struct {
     SDL_FRect canvas;
 	Performance performance;
+	Rect player;
 } Game;
 
 void game_init(Game *game);

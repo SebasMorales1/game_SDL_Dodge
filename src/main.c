@@ -1,9 +1,9 @@
-#include "scenes/render.h"
 #define SDL_MAIN_USE_CALLBACKS 1  /* use the callbacks instead of main() */
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
 #include "config.h"
 #include "scenes/game.h"
+#include "scenes/render.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -58,7 +58,7 @@ SDL_AppResult SDL_AppIterate(void *appstate)
 
 	SDL_SetWindowTitle(window, title);
 
-	float dt = (float)new_time - (float)last_tick_time;
+	game.performance.dt = (float)new_time - (float)last_tick_time;
 	last_tick_time = new_time;
 
 	// time to sleep
