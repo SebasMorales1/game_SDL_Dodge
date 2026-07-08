@@ -4,6 +4,7 @@
 #include "config.h"
 #include "scenes/game.h"
 #include "scenes/render.h"
+#include "scenes/update.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -41,6 +42,37 @@ SDL_AppResult SDL_AppEvent(void *appstate, SDL_Event *event)
     if (event->type == SDL_EVENT_QUIT) {
         return SDL_APP_SUCCESS;  /* end the program, reporting success to the OS. */
     }
+	
+	switch (event->type) {
+		case SDL_EVENT_QUIT:
+			return SDL_APP_SUCCESS;
+		break;
+
+		case SDL_EVENT_KEY_DOWN:
+			if (event->key.key == SDLK_W)
+				game.input.move_up = true;
+			if (event->key.key == SDLK_S)
+				game.input.move_down = true;
+
+			if (event->key.key == SDLK_D)
+				game.input.move_right = true;
+			if (event->key.key == SDLK_A)
+				game.input.move_left = true;
+		break;
+
+		case SDL_EVENT_KEY_UP:
+			if (event->key.key == SDLK_W)
+				game.input.move_up = false;
+			if (event->key.key == SDLK_S)
+				game.input.move_down = false;
+
+			if (event->key.key == SDLK_D)
+				game.input.move_right = false;
+			if (event->key.key == SDLK_A)
+				game.input.move_left = false;
+		break;
+	}
+
     return SDL_APP_CONTINUE;  /* carry on with the program! */
 }
 
@@ -49,6 +81,7 @@ SDL_AppResult SDL_AppIterate(void *appstate)
 {
 	Uint64 new_time = SDL_GetTicks();
 
+	update(&game);
 	render(renderer, &game);
 
 	Uint64 frame_time = SDL_GetTicks() - new_time;
