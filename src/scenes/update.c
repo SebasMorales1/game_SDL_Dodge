@@ -1,5 +1,6 @@
 #include "update.h"
 #include "shapes.h"
+#include "../config.h"
 #include "SDL3/SDL_log.h"
 
 void update(Game *game) {
@@ -21,7 +22,14 @@ void update(Game *game) {
 }
 
 void move_player(Rect *player, Vector2 v, float velocity) {
-	SDL_Log("%f\n", SDL_sqrtf(SDL_powf(v.x * velocity, 2.0f) + SDL_powf(v.y * velocity, 2.0f)));
 	player->rect.x += v.x * velocity;
 	player->rect.y += v.y * velocity;
+
+	if (player->rect.x < 0) player->rect.x = 0;
+	else if ((player->rect.x + player->rect.w) > SCREEN_WIDTH)
+		player->rect.x = SCREEN_WIDTH - player->rect.w;
+
+	if (player->rect.y < 0) player->rect.y = 0;
+	else if ((player->rect.y + player->rect.h) > SCREEN_HEIGHT)
+		player->rect.y = SCREEN_HEIGHT - player->rect.h;
 }
